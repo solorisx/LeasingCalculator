@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leasing vs Purchase Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Leasing vs Purchase Calculator</h1>
+        <p class="subtitle">Compare the true costs of leasing versus buying with cost of capital</p>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="initialPayment">Initial Payment (CHF)</label>
+                <input type="number" id="initialPayment" placeholder="3000" value="3000" step="100">
+            </div>
+
+            <div class="input-group">
+                <label for="monthlyPayment">Monthly Payment (CHF)</label>
+                <input type="number" id="monthlyPayment" placeholder="350" value="350" step="10">
+            </div>
+
+            <div class="input-group">
+                <label for="leaseTerm">Lease Term (Months)</label>
+                <input type="number" id="leaseTerm" placeholder="36" value="36" step="1">
+            </div>
+
+            <div class="input-group">
+                <label for="leaseRestwert">Lease Restwert (CHF)</label>
+                <input type="number" id="leaseRestwert" placeholder="15000" value="15000" step="100">
+            </div>
+
+            <div class="input-group">
+                <label for="cashPrice">Cash Purchase Price (CHF)</label>
+                <input type="number" id="cashPrice" placeholder="35000" value="35000" step="100">
+            </div>
+
+            <div class="input-group">
+                <label for="purchaseRestwert">Purchase Restwert (CHF)</label>
+                <input type="number" id="purchaseRestwert" placeholder="15000" value="15000" step="100">
+            </div>
+
+            <div class="input-group">
+                <label for="interestRate">Cost of Capital / Interest Rate (%)</label>
+                <input type="number" id="interestRate" placeholder="5" value="5" step="0.1">
+            </div>
+        </div>
+
+        <div class="long-term-section">
+            <div class="section-header">
+                <input type="checkbox" id="calculateLongTerm" style="width: auto; margin-right: 10px;">
+                <label for="calculateLongTerm" style="margin: 0; cursor: pointer; font-size: 16px; font-weight: 600;">Calculate Long-Term Holding Cost</label>
+            </div>
+
+            <div class="long-term-inputs" id="longTermInputs" style="display: none;">
+                <p class="long-term-description">This assumes that the car is bought at the end of the lease at the price of the residual value without any extra payments.</p>
+
+                <div class="input-group">
+                    <label for="ownershipYears">Total Ownership Time (Years)</label>
+                    <input type="number" id="ownershipYears" placeholder="5" value="5" step="0.5" min="0.5">
+                </div>
+
+                <div class="input-group">
+                    <label for="finalResidualValue">Final Residual Value (CHF)</label>
+                    <input type="number" id="finalResidualValue" placeholder="10000" value="10000" step="100">
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="calculate-btn" onclick="calculate()">Calculate & Compare</button>
+            <button class="share-btn" id="shareBtn" onclick="copyShareLink()">📋 Share Link</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="comparison-cards">
+                <div class="card" id="leaseCard">
+                    <h3>Leasing Cost <span id="leaseBadge"></span></h3>
+                    <div class="amount" id="leasingTotal">CHF 0</div>
+                    <div class="detail-row" style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.1);">
+                        <span class="detail-label" style="font-weight: 700;">Cost per Year:</span>
+                        <span class="detail-value" id="leasePerYear" style="font-size: 16px; color: #667eea;">CHF 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Initial Payment:</span>
+                        <span class="detail-value" id="leaseInitial">CHF 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Total Monthly Payments:</span>
+                        <span class="detail-value" id="leaseMonthly">CHF 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Opportunity Cost (Initial):</span>
+                        <span class="detail-value" id="leaseOpportunityCost">CHF 0</span>
+                    </div>
+                    <div class="detail-row" id="leaseResidualRow">
+                        <span class="detail-label">Residual Value:</span>
+                        <span class="detail-value" id="leaseResidualValue">CHF 0</span>
+                    </div>
+                </div>
+
+                <div class="card" id="purchaseCard">
+                    <h3>Purchase Cost <span id="purchaseBadge"></span></h3>
+                    <div class="amount" id="purchaseTotal">CHF 0</div>
+                    <div class="detail-row" style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.1);">
+                        <span class="detail-label" style="font-weight: 700;">Cost per Year:</span>
+                        <span class="detail-value" id="purchasePerYear" style="font-size: 16px; color: #667eea;">CHF 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Cash Price:</span>
+                        <span class="detail-value" id="purchaseCash">CHF 0</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Opportunity Cost:</span>
+                        <span class="detail-value" id="purchaseOpportunity">CHF 0</span>
+                    </div>
+                    <div class="detail-row" id="purchaseResidualRow">
+                        <span class="detail-label">Residual Value:</span>
+                        <span class="detail-value" id="purchaseResidualValue">CHF 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="savings">
+                <h3 id="savingsText">Savings with Better Option</h3>
+                <div class="amount" id="savingsAmount">CHF 0</div>
+            </div>
+
+            <div class="disclaimer">
+                <h3>⚠ Important Remarks</h3>
+                <ul>
+                    <li>Assumes linear depreciation over the lease term</li>
+                    <li>Does not consider tax effects or deductions</li>
+                    <li>Purchase at lease end for residual value may not be guaranteed</li>
+                    <li>No guarantee for correctness - use for comparison purposes only</li>
+                    <li>All calculations are stored locally in your browser only</li>
+                </ul>
+            </div>
+
+            <div class="save-section">
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="calcName">Save this calculation</label>
+                </div>
+                <div class="save-input-group">
+                    <input type="text" id="calcName" placeholder="e.g., BMW 3 Series, Tesla Model 3, etc.">
+                    <button class="save-btn" onclick="saveCalculation()">💾 Save</button>
+                </div>
+                <div class="input-group" style="margin-top: 10px;">
+                    <label for="calcLink">Listing Link (optional)</label>
+                    <input type="url" id="calcLink" placeholder="https://example.com/listing">
+                </div>
+            </div>
+        </div>
+
+        <div class="saved-calculations" id="savedCalculations">
+            <h2>Saved Calculations</h2>
+            <div id="savedList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
