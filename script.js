@@ -233,6 +233,11 @@ function calculate() {
     let leasingTotalCost, purchaseTotalCost, leasePerYear, purchasePerYear;
     let leaseOpportunityCost = 0;
     let purchaseOpportunityCost = 0;
+    let leaseOneOffCashflow = 0;
+    let leaseRecurringCashflow = 0;
+    let purchaseOneOffCashflow = 0;
+    let purchaseRecurringCashflow = 0;
+    let leaseInterestCost = 0;
 
     // Store these for display
     let totalMonthlyPayments = 0;
@@ -243,6 +248,11 @@ function calculate() {
         totalMonthlyPayments = monthlyPayment * leaseTerm;
         const leaseTermMonths = leaseTerm;
         const ownershipMonths = ownershipYears * 12;
+        leaseOneOffCashflow = initialPayment + leaseRestwert;
+        leaseRecurringCashflow = totalMonthlyPayments;
+        purchaseOneOffCashflow = cashPrice;
+        purchaseRecurringCashflow = 0;
+        leaseInterestCost = leaseOneOffCashflow + leaseRecurringCashflow - cashPrice;
 
         // For leasing: total leasing cost including residual value - final value + opportunity cost
         // Opportunity cost on initial payment for lease term - assume that initial payment is depreciated linearly to 0 over lease term
@@ -271,6 +281,11 @@ function calculate() {
     } else {
         // Standard calculation (short-term lease vs purchase)
         totalMonthlyPayments = monthlyPayment * leaseTerm;
+        leaseOneOffCashflow = initialPayment;
+        leaseRecurringCashflow = totalMonthlyPayments;
+        purchaseOneOffCashflow = cashPrice;
+        purchaseRecurringCashflow = 0;
+        leaseInterestCost = leaseOneOffCashflow + leaseRecurringCashflow - cashPrice;
 
         // Opportunity cost of initial payment over the lease term
         if (monthlyRate > 0) {
@@ -307,6 +322,9 @@ function calculate() {
     document.getElementById('leasePerYear').textContent = formatCurrency(leasePerYear);
     document.getElementById('leaseInitial').textContent = formatCurrency(initialPayment);
     document.getElementById('leaseMonthly').textContent = formatCurrency(totalMonthlyPayments);
+    document.getElementById('leaseOneOffCashflow').textContent = formatCurrency(leaseOneOffCashflow);
+    document.getElementById('leaseRecurringCashflow').textContent = formatCurrency(leaseRecurringCashflow);
+    document.getElementById('leaseInterestCost').textContent = formatCurrency(leaseInterestCost);
 
     if (calculateLongTerm) {
         // In long-term mode, show combined opportunity costs and residual value payment
@@ -325,6 +343,8 @@ function calculate() {
     document.getElementById('purchaseTotal').textContent = formatCurrency(purchaseTotalCost);
     document.getElementById('purchasePerYear').textContent = formatCurrency(purchasePerYear);
     document.getElementById('purchaseCash').textContent = formatCurrency(cashPrice);
+    document.getElementById('purchaseOneOffCashflow').textContent = formatCurrency(purchaseOneOffCashflow);
+    document.getElementById('purchaseRecurringCashflow').textContent = formatCurrency(purchaseRecurringCashflow);
     document.getElementById('purchaseOpportunity').textContent = formatCurrency(purchaseOpportunityCost);
 
     // Always show residual row, but with different values depending on mode
