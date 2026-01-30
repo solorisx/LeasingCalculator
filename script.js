@@ -252,7 +252,7 @@ function calculate() {
         leaseRecurringCashflow = totalMonthlyPayments;
         purchaseOneOffCashflow = cashPrice;
         purchaseRecurringCashflow = 0;
-        leaseInterestCost = leaseOneOffCashflow + leaseRecurringCashflow - cashPrice;
+        leaseInterestCost = leaseOneOffCashflow + leaseRecurringCashflow + leaseRestwert - cashPrice;
 
         // For leasing: total leasing cost including residual value - final value + opportunity cost
         // Opportunity cost on initial payment for lease term - assume that initial payment is depreciated linearly to 0 over lease term
@@ -285,7 +285,7 @@ function calculate() {
         leaseRecurringCashflow = totalMonthlyPayments;
         purchaseOneOffCashflow = cashPrice;
         purchaseRecurringCashflow = 0;
-        leaseInterestCost = leaseOneOffCashflow + leaseRecurringCashflow - cashPrice;
+        leaseInterestCost = leaseOneOffCashflow + leaseRecurringCashflow + leaseRestwert - cashPrice;
 
         // Opportunity cost of initial payment over the lease term
         if (monthlyRate > 0) {
